@@ -37,7 +37,7 @@ final class GsIdType extends Type
         }
         try {
             return new GsIdIdentifier(GsId::fromString($value));
-        } catch (\InvalidArgumentException $Error) {
+        } catch (\GalacticShrine\GsId\GsIdException $Error) {
             throw ValueNotConvertible::new($value, self::NAME, 'Expected a valid GsId identifier.', $Error);
         }
     }
