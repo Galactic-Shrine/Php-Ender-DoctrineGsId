@@ -34,4 +34,4 @@ Le type accepte null, GsIdIdentifier, le GsId natif ou une chaîne GsId valide. 
 
 Le nom **gsid** de la bibliothèque tierce reste indépendant. Ce pont utilise **ender_gsid** et les exceptions DBAL 4.6. Aucune modification du code vendor, aucun remplacement d'une ancienne colonne, aucune conversion automatique de données existantes.
 
-Les tests couvrent SQLite et MySQL : clé primaire, relation, relecture, paramètres typés, modification, suppression et absence de différence de schéma après création. [Démo exécutable](../Php-Ender-DemoMySQL/README.md).
+Les tests couvrent SQLite et MySQL : clé primaire, relation, relecture, paramètres typés, modification, suppression et absence de différence de schéma après création. [Démo exécutable](<../『Aide』 Demo/Php-Ender-DemoMySQL/README.md>).
