@@ -1,6 +1,6 @@
 {
   "name": "ender/doctrine-gsid",
-  "description": "Optional Ender DoctrineGsId integration.",
+  "description": "Doctrine DBAL types for binary 256-bit GsId and legacy hexadecimal GsId storage.",
   "type": "library",
   "license": "BSD-3-Clause",
   "require": {
