@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.identifier_type_conflict">该應用程式已有相冲突的辨識型態。</text>
+</translations>

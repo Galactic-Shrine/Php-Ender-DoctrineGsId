@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.identifier_type_conflict">Aplikace již má protichůdný typ identifikátoru.</text>
+</translations>

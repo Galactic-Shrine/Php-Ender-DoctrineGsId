@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.identifier_type_conflict">이미 분쟁 식별자 유형이 있습니다.</text>
+</translations>
