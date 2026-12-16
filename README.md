@@ -1,42 +1,42 @@
-# Ender Doctrine GsId — alpha.18
+<p align="center"><img src="https://raw.githubusercontent.com/Galactic-Shrine/Php-Ender-Workspace/26913ee80e8c9cdedca0c0dc7d0653809427a95e/.github/Images/EnderFramework.png" width="420" alt="Bannière Ender Framework, lettrage argenté et orbite violette" /></p>
 
-Package optionnel **ender/doctrine-gsid**, dans son propre projet. PHP 8.4.1+, DBAL 4.6+, ender/identity-gsid. Ajouter **ender/doctrine-orm** pour la persistance ORM.
+<h1 align="center"><img src="https://raw.githubusercontent.com/Galactic-Shrine/Php-Ender-Workspace/26913ee80e8c9cdedca0c0dc7d0653809427a95e/.github/Images/Favicon.png" width="36" height="36" align="middle" alt="Emblème violet d’Ender Framework" /> Galactic Shrine Ender Doctrine GsId</h1>
 
-## Configuration explicite
+<p align="center"><strong>Nom court</strong> Ender Doctrine GsId<br />
+<strong>Acronyme</strong> G.S.E.D.G.<br />
+<strong>Langage</strong> PHP 8.4 minimum (Composer)<br />
+<strong>Ender 1.x</strong> PHP 8.4 et 8.5<br />
+<strong>Prérequis du guide</strong> PHP 8.4.1 minimum<br />
+<strong>Dépôt</strong> Php-Ender-DoctrineGsId<br />
+<strong>Paquet Composer</strong> ender/doctrine-gsid</p>
 
-    use Doctrine\DBAL\Configuration;
-    use Doctrine\DBAL\Types\TypeRegistry;
-    use GalacticShrine\Ender\DoctrineGsId\GsIdTypes;
-    use Doctrine\DBAL\DriverManager;
+<p align="center"><a href="README.en.md">English</a> | <strong>Français</strong></p>
 
-    $Types = new TypeRegistry();
-    GsIdTypes::Register($Types);
-    $Config = (new Configuration())->setTypeProvider($Types);
-    $Connection = DriverManager::getConnection(
-        ['driver' => 'pdo_sqlite', 'memory' => true], $Config,
-    );
+<p align="center">
+  <img src="https://img.shields.io/badge/Statut-Alpha-805500?style=flat-square" alt="Statut · Alpha" />
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/Licence-BSD--3--Clause-21604A?style=flat-square" alt="Licence · BSD-3-Clause" /></a>
+  <!-- ALL-CONTRIBUTORS-BADGE:START -->
+  <a href="#contributeurs"><img src="https://img.shields.io/badge/all_contributors-1-orange.svg?style=flat-square" alt="All Contributors" /></a>
+  <!-- ALL-CONTRIBUTORS-BADGE:END -->
+</p>
 
-Enregistrer les types avant la création de la connexion et de l’EntityManager. L’exemple utilise un registre local à la connexion. Les réglages globaux de GsId restent indépendants. Une seconde inscription est idempotente. Une collision sur l’un des noms provoque une exception et laisse le registre intact.
+<p align="center">Ender Doctrine GsId associe les identifiants GsId de 256 bits aux types Doctrine DBAL. Le stockage binaire occupe 32 octets et le format hexadécimal reste disponible pour les données existantes. <a href="GUIDE.md">Guide technique</a>. <strong>Ce projet est en version alpha et n’est pas destiné à la production.</strong></p>
 
-## Mapping ORM
+<h2 align="center"><a name="contributeurs"></a>Contributeurs</h2>
 
-    use Doctrine\ORM\Mapping as ORM;
-    use GalacticShrine\Ender\Bridge\GsId\GsIdIdentifier;
-    use GalacticShrine\Ender\DoctrineGsId\GsIdTypes;
+<!-- ALL-CONTRIBUTORS-LIST:START -->
+<table align="center">
+  <tbody>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/GsKizuna"><img src="https://avatars.githubusercontent.com/u/2974534?v=4&amp;s=80" width="80" alt=""/><br/><strong>GsKizuna</strong></a><br/>
+        <a href="https://github.com/Galactic-Shrine/Php-Ender-DoctrineGsId/commits?author=GsKizuna" title="Code">💻 Code</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- ALL-CONTRIBUTORS-LIST:END -->
 
-    #[ORM\Id]
-    #[ORM\Column(name: 'id', type: GsIdTypes::DEFAULT)]
-    public GsIdIdentifier $Id;
+<h2 align="center">Licence</h2>
 
-Attribuer l'identifiant avant persist, par exemple avec **GsIdFactory::Generate()**. Ne pas mettre GeneratedValue : le pont ne fournit pas de générateur ORM automatique. Les identifiants et relations utilisent GsIdIdentifier, dont la représentation texte reste stable pour la carte d'identité ORM.
-
-| Mapping | Type DBAL | Stockage MySQL |
-|---|---|---|
-| `GsIdTypes::DEFAULT` ou `GsIdBinaryType::NAME` | `ender_gsid_binary` | `BINARY(32)`, avec liaison binaire |
-| `GsIdType::NAME` | `ender_gsid` | `CHAR(64)`, hexadécimal minuscule |
-
-Utiliser le mapping binaire pour les nouvelles applications Galactic-Shrine. Conserver `GsIdType::NAME` pour les colonnes existantes en `CHAR(64)`. Un changement de type dans un schéma existant requiert une migration explicite des clés primaires et étrangères.
-
-Les deux types acceptent `null`, un `GsIdIdentifier`, un `GsId` natif ou une chaîne GsId valide en écriture. Ils restituent `GsIdIdentifier` ou `null` à l’hydratation et lèvent les exceptions de conversion Doctrine pour les entrées invalides. Le type binaire lit les 32 octets natifs sous forme de chaîne ou de flux fourni par le pilote. Pour les paramètres DBAL ou DQL, indiquer le type utilisé par la colonne.
-
-Les tests couvrent SQLite et MySQL : clé primaire, relation, relecture, paramètres typés, modification, suppression et absence de différence de schéma après création. [Démo exécutable](<../『Aide』 Demo/Php-Ender-DemoMySQL/README.md>).
+<p align="center"><a href="LICENSE.md">BSD-3-Clause</a> © 2026 ⋞Galactic-Shrine⋟</p>
